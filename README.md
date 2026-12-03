@@ -15,6 +15,8 @@ Lean v4.35.0, Mathlib v4.35.0. The theorems depend only on `propext`, `Classical
 | `OverZ/Salie.lean` | Salié's evaluation `∑ η(x) ψ(ax + b/x) = η(a) τ(η) ∑_{y² = 4ab} ψ(y)` |
 | `OverZ/Inert.lean` | the inert case of the uniform octic identity, sign included (`inert_identity_of_card`, for `|F| ≡ 5 mod 8`) |
 | `OverZ/Split.lean` | the split case (`split_identity_of_card`, for `|F| ≡ 1 mod 8`) |
+| `OverZ/Mellin.lean` | the Mellin form `∑_φ φ(b) τ(φ⁻¹) τ(χφ²) = (|F| - 1) W(b)` |
+| `OverZ/Oct.lean` | Lemma Oct: the octic symbol restricted to the quartic one (inert and split) |
 
 The inert case follows an elementary proof. Fibre by fibre over the norm:
 - over a nonsquare, conjugation reverses the sign;
