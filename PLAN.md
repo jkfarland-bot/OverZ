@@ -35,7 +35,7 @@ with H3 and DFI(8) as the analytic applications.
 | phase law (abstract: finite ring, character with Gauss-sum expansion) | done (`PhaseLaw`) |
 | expansion property for nontrivial characters of finite fields and primitive Dirichlet characters | done (`Expansion`) |
 | Mellin form over finite fields | done (`Mellin`) |
-| (T1) to (T3) via CRT | to do |
+| (T1) product formula over a ring decomposition (`W_prod`); (T3) sign symmetry (`W_neg`) | done (`Mult`); the explicit CRT bookkeeping of the twist chi_1(q_2) chi_2(q_1) is not formalized |
 | split case of the uniform identity (via Salié) | done (`Split`: `split_identity_of_card`) |
 | exponent family: floor sum = half of the full parity sum; rank-3 formula | done (`ExpFam`: `expfam_half`, `rank3`, `expfam_rank3`) |
 | Lemma Oct, finite-field form | done (`Oct`) |

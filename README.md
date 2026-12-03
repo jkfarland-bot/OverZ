@@ -17,6 +17,7 @@ Lean v4.35.0, Mathlib v4.35.0. The theorems depend only on `propext`, `Classical
 | `OverZ/Split.lean` | the split case (`split_identity_of_card`, for `|F| ≡ 1 mod 8`) |
 | `OverZ/Mellin.lean` | the Mellin form `∑_φ φ(b) τ(φ⁻¹) τ(χφ²) = (|F| - 1) W(b)` |
 | `OverZ/ExpFam.lean` | the exponent family: `∑_{0<n<p/2} χ(n)(-1)^⌊n^(2m)/p⌋` as a full parity sum, and the exact rank-3 formula (`expfam_rank3`, `p ≡ 13 mod 24`) |
+| `OverZ/Mult.lean` | the product formula for `W` over a ring decomposition (the CRT step), and the sign symmetry `W_χ(-b) = χ(-1) conj W_{χ⁻¹}(b)` |
 | `OverZ/Oct.lean` | Lemma Oct: the octic symbol restricted to the quartic one (inert and split) |
 
 The inert case follows an elementary proof. Fibre by fibre over the norm:
