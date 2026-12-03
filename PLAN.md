@@ -37,7 +37,7 @@ with H3 and DFI(8) as the analytic applications.
 | Mellin form over finite fields | done (`Mellin`) |
 | (T1) to (T3) via CRT | to do |
 | split case of the uniform identity (via Salié) | done (`Split`: `split_identity_of_card`) |
-| exponent-family identities over ZMod p | to do |
+| exponent family: floor sum = half of the full parity sum; rank-3 formula | done (`ExpFam`: `expfam_half`, `rank3`, `expfam_rank3`) |
 | Lemma Oct, finite-field form | done (`Oct`) |
 | inert case of the uniform identity, sign included (elementary proof, `RESULTS_inert_elementary.md`) | done (`Inert`: `inert_identity`, `inert_identity_of_card`) |
 | Salié evaluation | done (`Salie`; no longer needed for the inert case, kept as a lemma) |
