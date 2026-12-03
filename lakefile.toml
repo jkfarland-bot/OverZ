@@ -1,4 +1,5 @@
 name = "OverZ"
+version = "1.0.0"
 defaultTargets = ["OverZ"]
 
 [[require]]

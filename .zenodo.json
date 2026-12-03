@@ -1,0 +1,16 @@
+{
+  "title": "OverZ: a Lean 4 formalization of the exact identities for the quartic Weil sums",
+  "upload_type": "software",
+  "version": "v1.0.0",
+  "creators": [
+    {"name": "Farland, Joseph S.", "orcid": "0009-0007-6809-804X"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["Lean 4", "Mathlib", "Weil sums", "Gauss sums", "quartic characters", "octic residue symbol", "Salié sums", "band-parity companion"],
+  "description": "<p>Lean 4 / Mathlib (v4.35.0) formalization of the exact identities for the Weil sums W(b) = Σ<sub>y</sub> χ(y) e((by² + y)/q) with a quartic character χ. Proved: the phase law τ(χ̄) W(b) = G(b) χ̄(2b) e(−1/(4b)) conj W(b), for any finite commutative ring and any character with the Gauss-sum expansion; that expansion for nontrivial characters of finite fields and for primitive Dirichlet characters; the Mellin form; the product formula over a ring decomposition and the sign symmetry; Salié's evaluation; both local cases of the uniform octic identity, the inert case (|F| ≡ 5 mod 8) with its sign, by an elementary proof through the norm-one torus and Hilbert 90, and the split case (|F| ≡ 1 mod 8); the restriction of the octic symbol to the quartic one; and the exact rank-3 formula for the exponent family of the band-parity companion (p ≡ 13 mod 24). Every theorem depends only on propext, Classical.choice and Quot.sound. Gauss's sign theorem is not in Mathlib, so the identities are stated with τ(η) in place of √q.</p>",
+  "notes": "The Lean code was written by Claude (Anthropic) under the author's direction and is checked by the Lean kernel.",
+  "related_identifiers": [
+    {"identifier": "https://github.com/jkfarland-bot/OverZ", "relation": "isSupplementTo", "resource_type": "software"},
+    {"identifier": "10.5281/zenodo.23796262", "relation": "references", "resource_type": "publication-preprint"}
+  ]
+}

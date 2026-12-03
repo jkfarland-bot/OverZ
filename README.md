@@ -1,12 +1,13 @@
 # OverZ
 
-Lean 4 / Mathlib formalization of the exact identities behind the over-Z paper on the Weil sums
-`W(b) = ∑_y χ(y) e((b y² + y)/q)` of the band-parity companion. This is work in progress.
+Lean 4 / Mathlib formalization of the exact identities for the quartic Weil sums
+`W(b) = ∑_y χ(y) e((b y² + y)/q)` of the band-parity companion, from the paper *The quartic Weil sums
+as octic Gauss sums: an exact theory, with applications* (J. S. Farland, 2026).
 
 Lean v4.35.0, Mathlib v4.35.0. The theorems depend only on `propext`, `Classical.choice` and
 `Quot.sound`.
 
-## Proved so far
+## Contents
 
 | file | content |
 |---|---|
@@ -27,7 +28,19 @@ The inert case follows an elementary proof. Fibre by fibre over the norm:
 The identities are stated with the quadratic Gauss sum `τ(η)` in place of `√q`; the two are equal by
 Gauss's sign theorem, which is not in Mathlib.
 
-See `PLAN.md` for what is still to do.
+## Not formalized
+
+- Gauss's sign theorem (`τ(η) = √q`), which is not in Mathlib.
+- The explicit CRT bookkeeping that produces the twist `χ₁(q₂) χ₂(q₁)` in the product formula.
+- The local form at `p ≡ 1 mod 8`, the `W²` relation over `F_{p²}`, and the terminal mode of the exponent family.
+- The analytic results of the paper (the Duke-Friedlander-Iwaniec theorem with class weights and the reduction of H3).
+
+## Build
+
+```
+lake exe cache get
+lake build
+```
 
 ## AI assistance
 
