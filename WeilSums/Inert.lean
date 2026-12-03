@@ -194,4 +194,117 @@ lemma card_torus_trace (t : F) :
 
 end count
 
+section torus
+
+variable {d : F} [hd : Fact (∀ r : F, r ^ 2 ≠ d + 0 * r)]
+variable (hF : ringChar F ≠ 2) (ψ : AddChar F ℂ) (χ : MulChar F ℂ) (κ : MulChar (QA d) ℂ)
+variable (hχ : ∀ n : F, χ n ^ 2 = ηc n) (hχm : χ (-1) = -1)
+variable (hκ1 : ∀ c : F, κ (algebraMap F (QA d) c) = χ⁻¹ c)
+variable (hκ2 : ∀ x : QA d, κ x ^ 2 = χ (nm d x))
+
+lemma ηc_mul (a b : F) : ηc (a * b) = ηc a * ηc b := by
+  simp [ηc, map_mul]
+
+lemma ηc_zero : ηc (0 : F) = 0 := by simp [ηc]
+
+/-- The twisted quadratic Gauss sum. -/
+lemma gauss_scale {c : F} (hc : c ≠ 0) :
+    ∑ w, ηc w * ψ (c * w) = ηc c * ∑ w, ηc w * ψ w := by
+  rw [Finset.mul_sum]
+  refine Fintype.sum_equiv (Units.mulLeft (Units.mk0 c hc)) _ _ (fun w => ?_)
+  simp only [Units.mulLeft_apply, Units.val_mk0]
+  rw [ηc_mul]
+  have h := ηc_sq hc
+  linear_combination (-(ηc w * ψ (c * w))) * h
+
+include hχ hχm hκ1 hκ2 in
+/-- `κ(-1) = -1`. -/
+lemma κ_neg_one : κ (-1) = -1 := by
+  have := hκ1 (-1)
+  rw [map_neg, map_one] at this
+  rw [this, MulChar.inv_apply', inv_neg, inv_one, hχm]
+
+include hF hχ hχm hκ1 hκ2 in
+/-- **Torus lemma.** -/
+lemma torus_sum {c : F} (hc : c ≠ 0) :
+    ∑ u ∈ {u : QA d | nm d u = 1}, κ u * ψ (c * tr d u) =
+      ηc c * (∑ w, ηc w * ψ w) * (ψ (-2 * c) - ψ (2 * c)) := by
+  have h2 : (2 : F) ≠ 0 := Ring.two_ne_zero hF
+  have hd0 : d ≠ 0 := d_ne_zero
+  have hηm : ηc (-1 : F) = 1 := by rw [← hχ, hχm]; norm_num
+  let k : F → ℂ := fun t => if t = -2 then -1 else ηc (t + 2)
+  -- κ is a function of the trace on the torus
+  have hk : ∀ u : QA d, nm d u = 1 → κ u = k (tr d u) := by
+    intro u hu
+    by_cases ht : tr d u = -2
+    · have hre : u.re = -1 := by
+        simp only [tr] at ht; apply mul_left_cancel₀ h2; linear_combination ht
+      have him : u.im = 0 := by
+        simp only [nm, hre] at hu
+        have : d * (u.im * u.im) = 0 := by linear_combination -hu
+        exact mul_self_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hd0)
+      have hu1 : u = -1 := by ext <;> simp [hre, him]
+      simp only [k]
+      rw [if_pos ht, hu1]
+      exact κ_neg_one χ κ hχ hχm hκ1 hκ2
+    · have hu1 : u ≠ -1 := by
+        rintro rfl; apply ht; norm_num [tr]
+      simp only [k]
+      rw [if_neg ht]
+      exact κ_torus χ κ hχ hκ1 hκ2 hu hu1
+  -- group by the trace
+  have S1 : ∑ u ∈ {u : QA d | nm d u = 1}, κ u * ψ (c * tr d u) =
+      ∑ t, ((#{u : QA d | nm d u = 1 ∧ tr d u = t} : ℕ) : ℂ) * k t * ψ (c * t) := by
+    rw [← Finset.sum_fiberwise _ (tr d)]
+    refine Fintype.sum_congr _ _ (fun t => ?_)
+    rw [Finset.filter_filter]
+    rw [Finset.sum_congr rfl (g := fun _ => k t * ψ (c * t))]
+    · rw [Finset.sum_const, nsmul_eq_mul, mul_assoc]
+    · intro u hu
+      rw [Finset.mem_filter] at hu
+      rw [hk u hu.2.1, hu.2.2]
+  -- the count and the pointwise identity
+  have S2 : ∀ t : F, ((#{u : QA d | nm d u = 1 ∧ tr d u = t} : ℕ) : ℂ) * k t =
+      ηc (t + 2) - ηc (t - 2) := by
+    intro t
+    have hcard := card_torus_trace hF (d := d) t
+    have hcardC : ((#{u : QA d | nm d u = 1 ∧ tr d u = t} : ℕ) : ℂ) = 1 - ηc (t ^ 2 - 4) := by
+      have := congrArg (fun z : ℤ => (z : ℂ)) hcard
+      simpa [ηc] using this
+    rw [hcardC, show t ^ 2 - 4 = (t - 2) * (t + 2) by ring, ηc_mul]
+    by_cases ht : t = -2
+    · subst ht
+      simp only [k, ite_true]
+      rw [show (-2 : F) + 2 = 0 by ring, ηc_zero, show (-2 : F) - 2 = -1 * 4 by ring, ηc_mul, hηm,
+        show (4 : F) = 2 ^ 2 by norm_num]
+      simp [ηc, quadraticChar_sq_one' h2]
+    · simp only [k]
+      rw [if_neg ht]
+      have hne : t + 2 ≠ 0 := fun h => ht (by linear_combination h)
+      have := ηc_sq hne
+      linear_combination (-(ηc (t - 2))) * this
+  rw [S1]
+  simp_rw [S2]
+  -- shift
+  have S3 : ∀ e : F, ∑ t, ηc (t + e) * ψ (c * t) = ψ (-(c * e)) * (ηc c * ∑ w, ηc w * ψ w) := by
+    intro e
+    rw [← gauss_scale ψ hc, Finset.mul_sum]
+    refine Fintype.sum_equiv (Equiv.addRight e) _ _ (fun t => ?_)
+    simp only [Equiv.coe_addRight]
+    rw [show c * (t + e) = c * t + c * e by ring, AddChar.map_add_eq_mul,
+      show -(c * e) = c * (-e) by ring]
+    rw [show ψ (c * (-e)) * (ηc (t + e) * (ψ (c * t) * ψ (c * e))) =
+      ηc (t + e) * ψ (c * t) * (ψ (c * e) * ψ (c * (-e))) by ring,
+      ← AddChar.map_add_eq_mul, show c * e + c * (-e) = 0 by ring, AddChar.map_zero_eq_one, mul_one]
+  have S4 : ∑ t, (ηc (t + 2) - ηc (t - 2)) * ψ (c * t) =
+      ∑ t, ηc (t + 2) * ψ (c * t) - ∑ t, ηc (t + -2) * ψ (c * t) := by
+    rw [← Finset.sum_sub_distrib]
+    refine Fintype.sum_congr _ _ (fun t => ?_)
+    rw [show t + -2 = t - 2 by ring]; ring
+  rw [S4, S3, S3]
+  rw [show -(c * 2) = -2 * c by ring, show -(c * -2) = 2 * c by ring]
+  ring
+
+end torus
+
 end WeilSums
