@@ -28,7 +28,7 @@ with H3 and DFI(8) as the analytic applications.
 6. **Numerical picture.** Optional and short: main terms, x near 3/8, the prime transfer. Labelled as observations.
 7. **Lean section.**
 
-## Lean scope (repo WeilSums, Lean/Mathlib v4.35.0)
+## Lean scope (repo OverZ, Lean/Mathlib v4.35.0)
 
 | item | status |
 |---|---|
@@ -36,8 +36,8 @@ with H3 and DFI(8) as the analytic applications.
 | expansion property for nontrivial characters of finite fields and primitive Dirichlet characters | done (`Expansion`) |
 | Mellin form over F_p | to do |
 | (T1) to (T3) via CRT | to do |
+| split case of the uniform identity (via Salié) | done (`Split`: `split_identity_of_card`) |
 | exponent-family identities over ZMod p | to do |
-| duplication formula via Jacobi sums; split case of the uniform identity | to do |
 | Lemma Oct, finite-field form | to do |
 | inert case of the uniform identity, sign included (elementary proof, `RESULTS_inert_elementary.md`) | done (`Inert`: `inert_identity`, `inert_identity_of_card`) |
 | Salié evaluation | done (`Salie`; no longer needed for the inert case, kept as a lemma) |

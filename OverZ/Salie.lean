@@ -19,7 +19,7 @@ sum `∑ y, ψ y * η (y - 2 s) = ψ (2 s) * τ`.
 
 open Finset
 
-namespace WeilSums
+namespace OverZ
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
@@ -245,4 +245,4 @@ theorem salie {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) :
     _ = (q a : ℂ) * τ * ∑ y ∈ {y : F | y ^ 2 = 4 * a * b}, ψ y := by
         rw [← S4, ← Finset.sum_mul]; ring
 
-end WeilSums
+end OverZ

@@ -1,6 +1,6 @@
 module
 
-public import WeilSums.PhaseLaw
+public import OverZ.PhaseLaw
 
 /-!
 # The Gauss-sum expansion property
@@ -13,7 +13,7 @@ expansion `∑ h, χ⁻¹ h * ψ (h * y) = χ y * τ(χ⁻¹, ψ)`. So the phase
 
 open Finset ComplexConjugate
 
-namespace WeilSums
+namespace OverZ
 
 /-- Nontrivial characters of a finite field have the Gauss-sum expansion. -/
 theorem hasExpansion_of_field {F : Type*} [Field F] [Fintype F] [DecidableEq F]
@@ -41,4 +41,4 @@ theorem hasExpansion_of_isPrimitive {N : ℕ} [NeZero N] (χ : DirichletCharacte
   refine Fintype.sum_congr _ _ (fun x => ?_)
   rw [AddChar.mulShift_apply, mul_comm y x]
 
-end WeilSums
+end OverZ

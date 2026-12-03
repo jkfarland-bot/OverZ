@@ -23,7 +23,7 @@ set_option linter.unusedSectionVars false
 
 open Finset QuadraticAlgebra
 
-namespace WeilSums
+namespace OverZ
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
@@ -509,4 +509,4 @@ theorem inert_identity_of_card {d : F} [Fact (∀ r : F, r ^ 2 ≠ d + 0 * r)]
 
 end card
 
-end WeilSums
+end OverZ

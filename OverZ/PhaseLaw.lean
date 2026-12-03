@@ -23,7 +23,7 @@ This is the self-dual identity (phase law) of the Weil sums `W(b)`.
 
 open Finset ComplexConjugate
 
-namespace WeilSums
+namespace OverZ
 
 variable {R : Type*} [CommRing R] [Fintype R]
 
@@ -106,4 +106,4 @@ theorem phase_law [DecidableEq R] (χ : MulChar R ℂ) (ψ : AddChar R ℂ) (hχ
   rw [step1, step2, step3, conj_W]
   ring
 
-end WeilSums
+end OverZ

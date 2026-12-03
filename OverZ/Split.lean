@@ -1,7 +1,7 @@
 module
 
-public import WeilSums.Salie
-public import WeilSums.Inert
+public import OverZ.Salie
+public import OverZ.Inert
 
 /-!
 # The split case of the uniform octic identity
@@ -22,7 +22,7 @@ set_option linter.unusedSectionVars false
 
 open Finset
 
-namespace WeilSums
+namespace OverZ
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
@@ -156,4 +156,4 @@ theorem split_identity_of_card (h1 : Fintype.card F % 8 = 1) (ψ : AddChar F ℂ
     simp [ηc, (quadraticChar_one_iff_isSquare h2).mpr hsq]
   exact split_identity hF ψ ρ hρ h2sq b
 
-end WeilSums
+end OverZ
