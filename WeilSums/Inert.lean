@@ -461,4 +461,52 @@ theorem inert_identity (b : F) :
 
 end identity
 
+section card
+
+/-- For `|F| ≡ 5 (mod 8)` and `χ² = η`: `χ(-1) = -1` and `χ(2)² = -1`. -/
+theorem chi_facts (h5 : Fintype.card F % 8 = 5) (χ : MulChar F ℂ)
+    (hχ : ∀ n : F, χ n ^ 2 = ηc n) : χ (-1) = -1 ∧ χ 2 ^ 2 = -1 := by
+  have hF : ringChar F ≠ 2 := by
+    intro h
+    have := FiniteField.even_card_of_char_two h
+    omega
+  have h2 : (2 : F) ≠ 0 := Ring.two_ne_zero hF
+  refine ⟨?_, ?_⟩
+  · obtain ⟨i, hi⟩ : IsSquare (-1 : F) := FiniteField.isSquare_neg_one_iff.mpr (by omega)
+    have hi0 : i ≠ 0 := by rintro rfl; simp at hi
+    have hqi : q i = -1 := by
+      have hE := quadraticChar_eq_pow_of_char_ne_two' hF i
+      obtain ⟨k, hk⟩ : ∃ k, Fintype.card F = 8 * k + 5 := ⟨Fintype.card F / 8, by omega⟩
+      have hexp : Fintype.card F / 2 = 2 * (2 * k + 1) := by omega
+      rw [hexp, pow_mul, sq, ← hi, Odd.neg_one_pow ⟨k, rfl⟩] at hE
+      rcases quadraticChar_dichotomy hi0 with h | h
+      · rw [h] at hE
+        exfalso
+        have : (2 : F) = 0 := by
+          have := hE; push_cast at this; linear_combination this
+        exact h2 this
+      · exact h
+    have : χ (-1) = χ i ^ 2 := by rw [hi, map_mul, sq]
+    rw [this, hχ i, ηc, hqi]; push_cast; ring
+  · rw [hχ 2, ηc, quadraticChar_neg_one_iff_not_isSquare.mpr]
+    · push_cast; ring
+    · rw [FiniteField.isSquare_two_iff]; omega
+
+/-- **The inert identity for `|F| ≡ 5 (mod 8)`.** -/
+theorem inert_identity_of_card {d : F} [Fact (∀ r : F, r ^ 2 ≠ d + 0 * r)]
+    (h5 : Fintype.card F % 8 = 5) (ψ : AddChar F ℂ) (χ : MulChar F ℂ) (κ : MulChar (QA d) ℂ)
+    (hχ : ∀ n : F, χ n ^ 2 = ηc n)
+    (hκ1 : ∀ c : F, κ (algebraMap F (QA d) c) = χ⁻¹ c)
+    (hκ2 : ∀ x : QA d, κ x ^ 2 = χ (nm d x)) (b : F) :
+    ∑ x : QA d, κ x * ψ (tr d x + 4 * b * nm d x) =
+      χ 2 * (∑ w, ηc w * ψ w) * ∑ y, χ y * ψ (b * y ^ 2 + y) := by
+  have hF : ringChar F ≠ 2 := by
+    intro h
+    have := FiniteField.even_card_of_char_two h
+    omega
+  obtain ⟨hm, h2⟩ := chi_facts h5 χ hχ
+  exact inert_identity hF ψ χ κ hχ hm h2 hκ1 hκ2 b
+
+end card
+
 end WeilSums

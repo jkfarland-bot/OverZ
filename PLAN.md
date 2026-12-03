@@ -32,13 +32,14 @@ with H3 and DFI(8) as the analytic applications.
 
 | item | status |
 |---|---|
-| phase law (abstract: finite ring, character with Gauss-sum expansion) | in progress |
-| expansion property for nontrivial characters of F_p and primitive Dirichlet characters | to do |
+| phase law (abstract: finite ring, character with Gauss-sum expansion) | done (`PhaseLaw`) |
+| expansion property for nontrivial characters of finite fields and primitive Dirichlet characters | done (`Expansion`) |
 | Mellin form over F_p | to do |
 | (T1) to (T3) via CRT | to do |
 | exponent-family identities over ZMod p | to do |
 | duplication formula via Jacobi sums; split case of the uniform identity | to do |
 | Lemma Oct, finite-field form | to do |
-| inert case of the uniform identity | open decision: Stickelberger, or up to sign |
+| inert case of the uniform identity, sign included (elementary proof, `RESULTS_inert_elementary.md`) | done (`Inert`: `inert_identity`, `inert_identity_of_card`) |
+| Salié evaluation | done (`Salie`; no longer needed for the inert case, kept as a lemma) |
 | Prop A1 | needs the supplementary law for (2/pi)_4; later |
 | Theorem R (abstract deduction), Prop N | optional |
