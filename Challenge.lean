@@ -95,7 +95,8 @@ variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 noncomputable instance instFintypeMulChar : Fintype (MulChar F ℂ) := .ofFinite _
 
-/-- **Mellin form.** -/
+/-- **Mellin form.** For `b ≠ 0`, `∑_φ φ(b) τ(φ⁻¹, ψ) τ(χ φ², ψ) = (|F| - 1) W(b)`; at `b = 0` the
+left side vanishes. -/
 theorem mellin (χ : MulChar F ℂ) (ψ : AddChar F ℂ) {b : F} (hb : b ≠ 0) :
     ∑ φ : MulChar F ℂ, φ b * gaussSum φ⁻¹ ψ * gaussSum (χ * φ ^ 2) ψ =
       ((Fintype.card F - 1 : ℕ) : ℂ) * W χ ψ b := by
@@ -167,7 +168,8 @@ lemma sum_fibre {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) (y : F) :
 
 variable (ψ : AddChar F ℂ)
 
-/-- **Salié's evaluation.** -/
+/-- **Salié's evaluation.** For `a ≠ 0` and `b ≠ 0`,
+`∑ x, η(x) ψ(a x + b/x) = η(a) τ(η, ψ) ∑_{y² = 4ab} ψ(y)`, with `η` the quadratic character. -/
 theorem salie {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) :
     ∑ x, (q x : ℂ) * ψ (a * x + b * x⁻¹) =
       (q a : ℂ) * (∑ x, (q x : ℂ) * ψ x) * ∑ y ∈ {y : F | y ^ 2 = 4 * a * b}, ψ y := by

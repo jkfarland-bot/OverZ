@@ -7,17 +7,19 @@ project:
     For a multiplicative character chi and an additive character psi of a finite commutative ring R,
     let W(b) = sum_y chi(y) psi(b y^2 + y). The development proves the exact identities for these Weil
     sums that underlie the paper "The quartic Weil sums as octic Gauss sums: an exact theory, with
-    applications": the phase law tau(chi^-1) W(b) = G(b) chi^-1(2b) psi(-K) conj W(b) (4bK = 1) for every
+    applications": the phase law tau(chi^-1) W(b) = G(b) chi^-1(2b) psi(-K) conj W(b), whenever 4bK = 1, for every
     character with the Gauss-sum expansion, and that expansion for nontrivial characters of finite fields
     and for primitive Dirichlet characters; the Mellin form sum_phi phi(b) tau(phi^-1) tau(chi phi^2) =
-    (|F| - 1) W(b) over a finite field; the product formula over a ring decomposition and the sign
-    symmetry W_chi(-b) = chi(-1) conj W_(chi^-1)(b); root sums and Salie's evaluation; both local cases of
+    (|F| - 1) W(b) over a finite field, for b != 0 (at b = 0 the left side vanishes); the product formula over a ring decomposition and the sign
+    symmetry W_chi(-b) = chi(-1) conj W_(chi^-1)(b); root sums and Salie's evaluation
+    sum_x eta(x) psi(a x + b/x) = eta(a) tau(eta) sum_(y^2 = 4ab) psi(y) for a != 0 and b != 0 (eta the
+    quadratic character, tau(eta) = sum_x eta(x) psi(x)); both local cases of
     the uniform octic identity: the inert case (|F| = 5 mod 8), sign included, by an elementary proof
     through the norm-one torus of the quadratic extension and Hilbert's Theorem 90, and the split case
     (|F| = 1 mod 8); the exponent identities behind the restriction of the octic symbol to the quartic
-    one; and the exponent family of the band-parity companion: the floor sum
-    sum_{0<n<p/2} chi(n) (-1)^floor(n^(2e)/p) as half of a full parity sum, and its exact rank-3 formula
-    for p = 13 mod 24.
+    one; and the exponent family of the band-parity companion: for an odd prime p, a character chi with
+    chi(-1) = -1 and e >= 1, the floor sum sum_{0<n<p/2} chi(n) (-1)^floor(n^(2e)/p) as half of a full
+    parity sum, and its exact rank-3 formula for p = 13 mod 24 and e = (p - 1)/12.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"
@@ -144,7 +146,7 @@ alignment:
       lean: "OverZ.hasExpansion_of_isPrimitive"
       module: "Challenge"
       status: "proved"
-    - source: "Proposition 2.1 (Mellin form), over a finite field"
+    - source: "Proposition 2.1 (Mellin form), over a finite field, for b != 0"
       lean: "OverZ.mellin"
       module: "Challenge"
       status: "proved"
@@ -168,7 +170,7 @@ alignment:
       lean: "OverZ.sum_fibre"
       module: "Challenge"
       status: "proved"
-    - source: "Lemma 3.6 (Salie sums)"
+    - source: "Lemma 3.6 (Salie sums), for a != 0 and b != 0"
       lean: "OverZ.salie"
       module: "Challenge"
       status: "proved"

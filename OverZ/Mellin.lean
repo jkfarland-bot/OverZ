@@ -36,7 +36,8 @@ lemma sum_mulChar (z : F) :
     simp only [Finset.mul_sum, ← MulChar.mul_apply]
     exact Fintype.sum_bijective _ (Group.mulLeft_bijective φ) _ _ fun _ ↦ rfl
 
-/-- **Mellin form.** -/
+/-- **Mellin form.** For `b ≠ 0`, `∑_φ φ(b) τ(φ⁻¹, ψ) τ(χ φ², ψ) = (|F| - 1) W(b)`; at `b = 0` the
+left side vanishes. -/
 theorem mellin (χ : MulChar F ℂ) (ψ : AddChar F ℂ) {b : F} (hb : b ≠ 0) :
     ∑ φ : MulChar F ℂ, φ b * gaussSum φ⁻¹ ψ * gaussSum (χ * φ ^ 2) ψ =
       ((Fintype.card F - 1 : ℕ) : ℂ) * W χ ψ b := by

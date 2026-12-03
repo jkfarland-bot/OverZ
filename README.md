@@ -11,13 +11,13 @@ Lean v4.35.0, Mathlib v4.35.0. The theorems depend only on `propext`, `Classical
 
 | file | content |
 |---|---|
-| `OverZ/PhaseLaw.lean` | the phase law `τ(χ⁻¹) W(b) = G(b) χ⁻¹(2b) ψ(-1/(4b)) conj W(b)`, for any finite commutative ring and any character with the Gauss-sum expansion |
+| `OverZ/PhaseLaw.lean` | the phase law `τ(χ⁻¹) W(b) = G(b) χ⁻¹(2b) ψ(-K) conj W(b)` for every `b` and `K` with `4bK = 1` (so `4b` is a unit), for any finite commutative ring and any character with the Gauss-sum expansion |
 | `OverZ/Expansion.lean` | the Gauss-sum expansion for nontrivial characters of finite fields and for primitive Dirichlet characters |
-| `OverZ/Salie.lean` | Salié's evaluation `∑ η(x) ψ(ax + b/x) = η(a) τ(η) ∑_{y² = 4ab} ψ(y)` |
+| `OverZ/Salie.lean` | Salié's evaluation `∑ η(x) ψ(ax + b/x) = η(a) τ(η) ∑_{y² = 4ab} ψ(y)` for `a ≠ 0` and `b ≠ 0` (`η` the quadratic character, `τ(η) = ∑ η(x) ψ(x)`) |
 | `OverZ/Inert.lean` | the inert case of the uniform octic identity, sign included (`inert_identity_of_card`, for `|F| ≡ 5 mod 8`) |
 | `OverZ/Split.lean` | the split case (`split_identity_of_card`, for `|F| ≡ 1 mod 8`) |
-| `OverZ/Mellin.lean` | the Mellin form `∑_φ φ(b) τ(φ⁻¹) τ(χφ²) = (|F| - 1) W(b)` |
-| `OverZ/ExpFam.lean` | the exponent family: `∑_{0<n<p/2} χ(n)(-1)^⌊n^(2m)/p⌋` as a full parity sum, and the exact rank-3 formula (`expfam_rank3`, `p ≡ 13 mod 24`) |
+| `OverZ/Mellin.lean` | the Mellin form `∑_φ φ(b) τ(φ⁻¹) τ(χφ²) = (|F| - 1) W(b)` for `b ≠ 0` (at `b = 0` the left side vanishes) |
+| `OverZ/ExpFam.lean` | the exponent family, for an odd prime `p`, a character `χ` with `χ(-1) = -1` and `m ≥ 1`: `∑_{0<n<p/2} χ(n)(-1)^⌊n^(2m)/p⌋` as a full parity sum, and the exact rank-3 formula (`expfam_rank3`, `p ≡ 13 mod 24`, `m = (p-1)/12`) |
 | `OverZ/Mult.lean` | the product formula for `W` over a ring decomposition (the CRT step), and the sign symmetry `W_χ(-b) = χ(-1) conj W_{χ⁻¹}(b)` |
 | `OverZ/Oct.lean` | Lemma Oct: the octic symbol restricted to the quartic one (inert and split) |
 

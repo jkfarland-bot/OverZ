@@ -189,7 +189,8 @@ lemma sum_fibre {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) (y : F) :
 
 variable (ψ : AddChar F ℂ)
 
-/-- **Salié's evaluation.** -/
+/-- **Salié's evaluation.** For `a ≠ 0` and `b ≠ 0`,
+`∑ x, η(x) ψ(a x + b/x) = η(a) τ(η, ψ) ∑_{y² = 4ab} ψ(y)`, with `η` the quadratic character. -/
 theorem salie {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) :
     ∑ x, (q x : ℂ) * ψ (a * x + b * x⁻¹) =
       (q a : ℂ) * (∑ x, (q x : ℂ) * ψ x) * ∑ y ∈ {y : F | y ^ 2 = 4 * a * b}, ψ y := by
