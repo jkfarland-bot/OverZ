@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OverZ.phase_law",
+    "OverZ.hasExpansion_of_field",
+    "OverZ.hasExpansion_of_isPrimitive",
+    "OverZ.mellin",
+    "OverZ.W_prod",
+    "OverZ.W_neg",
+    "OverZ.card_roots",
+    "OverZ.sum_roots",
+    "OverZ.sum_fibre",
+    "OverZ.salie",
+    "OverZ.κ_star",
+    "OverZ.κ_torus",
+    "OverZ.card_torus_trace",
+    "OverZ.κ_neg_one",
+    "OverZ.torus_sum",
+    "OverZ.jsum_eq",
+    "OverZ.inert_identity",
+    "OverZ.inert_identity_of_card",
+    "OverZ.split_identity",
+    "OverZ.split_identity_of_card",
+    "OverZ.oct_inert",
+    "OverZ.oct_split",
+    "OverZ.rank3",
+    "OverZ.expfam_half",
+    "OverZ.expfam_rank3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

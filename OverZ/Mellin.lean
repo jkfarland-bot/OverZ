@@ -20,7 +20,7 @@ namespace OverZ
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
-noncomputable instance : Fintype (MulChar F ℂ) := .ofFinite _
+noncomputable instance instFintypeMulChar : Fintype (MulChar F ℂ) := .ofFinite _
 
 /-- Orthogonality over the characters. -/
 lemma sum_mulChar (z : F) :

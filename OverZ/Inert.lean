@@ -39,7 +39,7 @@ variable (d : F)
 /-- The quadratic extension `F[ω]`, `ω² = d`. -/
 abbrev QA := QuadraticAlgebra F d 0
 
-instance : Fintype (QA d) := Fintype.ofEquiv (F × F) (QuadraticAlgebra.equivProd d 0).symm
+instance instFintypeQA : Fintype (QA d) := Fintype.ofEquiv (F × F) (QuadraticAlgebra.equivProd d 0).symm
 
 /-- The trace to `F`. -/
 def tr (x : QA d) : F := 2 * x.re

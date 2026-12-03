@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OverZ: a Lean 4 formalization of the exact identities for the quartic Weil sums"
+  description: >-
+    For a multiplicative character chi and an additive character psi of a finite commutative ring R,
+    let W(b) = sum_y chi(y) psi(b y^2 + y). The development proves the exact identities for these Weil
+    sums that underlie the paper "The quartic Weil sums as octic Gauss sums: an exact theory, with
+    applications": the phase law tau(chi^-1) W(b) = G(b) chi^-1(2b) psi(-K) conj W(b) (4bK = 1) for every
+    character with the Gauss-sum expansion, and that expansion for nontrivial characters of finite fields
+    and for primitive Dirichlet characters; the Mellin form sum_phi phi(b) tau(phi^-1) tau(chi phi^2) =
+    (|F| - 1) W(b) over a finite field; the product formula over a ring decomposition and the sign
+    symmetry W_chi(-b) = chi(-1) conj W_(chi^-1)(b); root sums and Salie's evaluation; both local cases of
+    the uniform octic identity: the inert case (|F| = 5 mod 8), sign included, by an elementary proof
+    through the norm-one torus of the quadratic extension and Hilbert's Theorem 90, and the split case
+    (|F| = 1 mod 8); the exponent identities behind the restriction of the octic symbol to the quartic
+    one; and the exponent family of the band-parity companion: the floor sum
+    sum_{0<n<p/2} chi(n) (-1)^floor(n^(2e)/p) as half of a full parity sum, and its exact rank-3 formula
+    for p = 13 mod 24.
+  authors:
+    - "Joseph S. Farland"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joseph S. Farland"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11L05", "11T24", "11A15", "68V20"]
+
+sources:
+  - title: "The quartic Weil sums as octic Gauss sums: an exact theory, with applications"
+    authors:
+      - "Joseph S. Farland"
+    type: "article"
+    location: "Preprint, Zenodo, 2026, all versions https://doi.org/10.5281/zenodo.24771215 (v1.0: https://doi.org/10.5281/zenodo.24771216)"
+    relationship: "formalizes"
+    note: >-
+      The companion paper of this formalization, by the same author. Section 8 (the table in it) lists
+      the statement of the paper that each theorem of Challenge.lean formalizes. Formalized: Proposition
+      2.1, the expansion property (2.1), Theorem 2.2, Proposition 2.4 (the product formula over a ring
+      decomposition and (T3)), the exponent identities of Lemma 3.1, Theorem 3.2 with Lemma 3.3 and the
+      pointwise identity (3.1), Lemmas 3.5 and 3.6, Theorem 3.7, Proposition 4.3, Theorem 4.5 and
+      Corollary 4.6 (Theorem C). Not formalized: Gauss's evaluation of the quadratic Gauss sum, the
+      Chinese remainder bookkeeping of the twist in (T1) and of the octic Gauss sum, the identification
+      of the residue fields of Q(zeta_8) with F_q and F_(q^2) (so the passage from the local identities
+      to Theorem B), the local identities of Section 3.5 (Propositions 3.10 and 3.12, Corollaries 3.11
+      and 3.13), the terminal mode (Theorem 4.4), and
+      Sections 5 and 6 (the theorem of Duke, Friedlander and Iwaniec with class weights and the
+      reduction of H3), which rest on spectral theory, zero-density estimates and the prime ideal
+      theorem.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Mellin duality for the band-parity companion, formalized in Lean"
+    authors:
+      - "Joseph S. Farland"
+    type: "article"
+    location: "Preprint, Zenodo, 2026, https://doi.org/10.5281/zenodo.23796262"
+    relationship: "background"
+    note: "Introduces the band-parity companion and the Weil sums W(b) to which its Fourier expansion leads."
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Formalized: the phase law for finite commutative rings and characters with the Gauss-sum expansion;
+    the expansion for nontrivial characters of finite fields and primitive Dirichlet characters; the
+    Mellin form over finite fields; the product formula over a ring isomorphism R = R1 x R2 and the
+    sign symmetry; root sums, the fibre sums of x -> a x + b/x and Salie's evaluation; the inert local
+    identity with its lemmas (conjugation, Hilbert 90 on the torus, the trace count on the torus, the
+    torus sum, the pointwise Bessel identity), in general and for |F| = 5 mod 8; the split local
+    identity, in general and for |F| = 1 mod 8; the exponent identities of Lemma Oct; the exponent
+    family as a full parity sum and its rank-3 formula. Not formalized: Gauss's sign theorem, the
+    explicit CRT twist factors, the residue fields of Q(zeta_8), and the analytic sections of the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude.ai with code execution"
+      tool_setup: >-
+        AI-assisted: the Lean code was drafted and repaired by Claude against the paper's statements
+        and proofs, compiled locally with lake, and checked with Palomar's lake comparator script.
+      cost:
+        wall_time: "about one day"
+        spend_usd: "subscription-based"
+        hardware: "API-only plus local machine"
+      prompting_notes: "The model was asked to formalize the exact identities of the paper without sorry or native_decide."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the scope (the algebraic identities of the paper; the analytic applications are
+    out of reach of Mathlib).
+
+fidelity:
+  divergences: >-
+    The identities are stated for abstract characters. The phase law (phase_law) holds for any finite
+    commutative ring R, additive character psi and multiplicative character chi with the expansion
+    property HasExpansion; the paper's Theorem 2.2 (chi primitive modulo q, psi(x) = e(x/q)) follows
+    with hasExpansion_of_isPrimitive, for any additive character of Z/N. The quadratic Gauss sum
+    tau(eta) = sum_w eta(w) psi(w) stands in for sqrt q throughout; the two agree for the standard
+    additive character by Gauss's sign theorem, which is not formalized. In the inert case the
+    quadratic extension is QuadraticAlgebra F d 0 with d a nonsquare (QA d, trace tr, norm nm), and
+    the octic character kappa is any multiplicative character of it with kappa = chi^-1 on F and
+    kappa(x)^2 = chi(N x); the paper takes kappa to be the octic residue symbol, and the fact that it
+    has these two properties is not formalized. In the split case the quadratic extension is F x F, so
+    the octic Gauss sum appears as the double sum over (x, y) with phase x + y + 4b x y and character
+    rho(x) rho(y)^5, with rho^4 = eta and eta(2) = 1. Lemma 3.1 is formalized through its exponent
+    identities in an arbitrary monoid (oct_inert, oct_split), which are its whole content once the
+    symbols are written as powers. The product formula W_prod is stated for an abstract ring
+    isomorphism with factored characters; the choice y = q2 y1 + q1 y2 and the twist chi1(q2) chi2(q1)
+    of (T1) are not formalized. In the exponent family, par x = (-1)^(x.val) is the parity sign of the
+    least nonnegative residue, Asum s xi = (1/2) sum_x s(x) xi(x) (written with the cast of the natural
+    number 2), and in expfam_rank3 the sign b of Theorem C is par(w^2), w a primitive sixth root of
+    unity, so that w^2 is a primitive cube root of unity; lam is a character of order 6 written through
+    its values on powers of w.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Joseph S. Farland"
+  notes: >-
+    The definitions in Challenge.lean are copied verbatim from the development and compared by
+    Comparator, bodies included (comparator.json lists no definition holes); Comparator accepts the
+    solution with Lean's kernel, nanoda and con-ron. The table in Section 8 of the paper lists the
+    statement of the paper that each theorem of Challenge.lean formalizes. The author has compared the
+    statements of Challenge.lean with the paper and approves them. No external referee has reviewed the
+    paper or the formalization.
+
+alignment:
+  namespace: "OverZ"
+  statements:
+    - source: "Theorem 2.2 (phase law), for finite commutative rings and characters with the expansion property"
+      lean: "OverZ.phase_law"
+      module: "Challenge"
+      status: "proved"
+    - source: "The expansion property (2.1) for nontrivial characters of finite fields"
+      lean: "OverZ.hasExpansion_of_field"
+      module: "Challenge"
+      status: "proved"
+    - source: "The expansion property (2.1) for primitive Dirichlet characters"
+      lean: "OverZ.hasExpansion_of_isPrimitive"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 2.1 (Mellin form), over a finite field"
+      lean: "OverZ.mellin"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 2.4 (T1), the product formula over a ring decomposition"
+      lean: "OverZ.W_prod"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 2.4 (T3), the sign symmetry"
+      lean: "OverZ.W_neg"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proof of Lemma 3.5: the number of roots of z^2 - y z + c"
+      lean: "OverZ.card_roots"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.5 (root sums)"
+      lean: "OverZ.sum_roots"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proof of Lemma 3.6: the fibres of x -> a x + b/x"
+      lean: "OverZ.sum_fibre"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.6 (Salie sums)"
+      lean: "OverZ.salie"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.3(a)"
+      lean: "OverZ.κ_star"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.3(b), u != -1"
+      lean: "OverZ.κ_torus"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.3(c)"
+      lean: "OverZ.card_torus_trace"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.3(b), u = -1"
+      lean: "OverZ.κ_neg_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.3(d)"
+      lean: "OverZ.torus_sum"
+      module: "Challenge"
+      status: "proved"
+    - source: "The pointwise identity (3.1)"
+      lean: "OverZ.jsum_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 3.2 (inert local identity), under the hypotheses chi(-1) = -1 and chi(2)^2 = -1"
+      lean: "OverZ.inert_identity"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 3.2 (inert local identity), |F| = 5 mod 8"
+      lean: "OverZ.inert_identity_of_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 3.7 (split local identity), under the hypothesis eta(2) = 1"
+      lean: "OverZ.split_identity"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 3.7 (split local identity), |F| = 1 mod 8"
+      lean: "OverZ.split_identity_of_card"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.1, inert case (exponent identity)"
+      lean: "OverZ.oct_inert"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.1, split case (exponent identity)"
+      lean: "OverZ.oct_split"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.5 (the rank-3 formula, abstract form)"
+      lean: "OverZ.rank3"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 4.3 (the exponent family as a full parity sum)"
+      lean: "OverZ.expfam_half"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4.6 (Theorem C), p = 13 mod 24"
+      lean: "OverZ.expfam_rank3"
+      module: "Challenge"
+      status: "proved"

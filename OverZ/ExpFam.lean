@@ -28,7 +28,7 @@ namespace OverZ
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 /-- The parity-weighted character sum. -/
-noncomputable def Asum (s : F → ℂ) (ξ : F → ℂ) : ℂ := (1 / 2) * ∑ x, s x * ξ x
+noncomputable def Asum (s : F → ℂ) (ξ : F → ℂ) : ℂ := (1 / ((2 : ℕ) : ℂ)) * ∑ x, s x * ξ x
 
 /-- **Rank-3 formula.** -/
 theorem rank3 (s : F → ℂ) (hodd : ∀ x : F, x ≠ 0 → s (-x) = -s x) (hs1 : s 1 = -1)
@@ -79,7 +79,7 @@ theorem rank3 (s : F → ℂ) (hodd : ∀ x : F, x ≠ 0 → s (-x) = -s x) (hs1
       obtain ⟨j, hj, hwj⟩ := hw.eq_pow_of_pow_eq_one h6
       rw [← hwj, sv j hj, hlam x hx j hwj.symm]
       ring
-  simp only [Asum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  simp only [Asum, Nat.cast_ofNat, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   refine Fintype.sum_congr _ _ (fun x => ?_)
   rw [pt x]; ring
 

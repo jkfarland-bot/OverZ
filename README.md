@@ -28,6 +28,14 @@ The inert case follows an elementary proof. Fibre by fibre over the norm:
 The identities are stated with the quadratic Gauss sum `τ(η)` in place of `√q`; the two are equal by
 Gauss's sign theorem, which is not in Mathlib.
 
+## Palomar
+
+`Challenge.lean` restates the definitions verbatim and states the 25 headline theorems with `sorry`;
+`Solution.lean` imports the development. `comparator.json` lists no definition holes, so Comparator
+compares every definition with the development's, bodies included; it accepts the solution with Lean's
+kernel, nanoda and con-ron (`./scripts/verify-comparator.sh`). `formalization.yaml` records the
+scope, the fidelity to the paper and the alignment of each theorem with the paper.
+
 ## Not formalized
 
 - Gauss's sign theorem (`τ(η) = √q`), which is not in Mathlib.
