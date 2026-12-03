@@ -307,4 +307,158 @@ lemma torus_sum {c : F} (hc : c ≠ 0) :
 
 end torus
 
+section identity
+
+variable {d : F} [hd : Fact (∀ r : F, r ^ 2 ≠ d + 0 * r)]
+variable (hF : ringChar F ≠ 2) (ψ : AddChar F ℂ) (χ : MulChar F ℂ) (κ : MulChar (QA d) ℂ)
+variable (hχ : ∀ n : F, χ n ^ 2 = ηc n) (hχm : χ (-1) = -1) (hχ2 : χ 2 ^ 2 = -1)
+variable (hκ1 : ∀ c : F, κ (algebraMap F (QA d) c) = χ⁻¹ c)
+variable (hκ2 : ∀ x : QA d, κ x ^ 2 = χ (nm d x))
+
+/-- The Bessel function: the fibre sum over the norm. -/
+noncomputable def jsum (m : F) : ℂ := ∑ x ∈ {x : QA d | nm d x = m}, κ x * ψ (tr d x)
+
+/-- The root sum. -/
+noncomputable def rsum (n : F) : ℂ := ∑ y ∈ {y : F | y ^ 2 = n}, χ y * ψ y
+
+lemma nm_eq_zero_iff {x : QA d} : nm d x = 0 ↔ x = 0 := by
+  rw [nm_eq_norm]; exact norm_eq_zero_iff_eq_zero
+
+include hF hχ hχm hχ2 hκ1 hκ2 in
+/-- **The pointwise (Bessel) identity.** -/
+theorem jsum_eq (m : F) :
+    jsum ψ κ m = χ 2 * (∑ w, ηc w * ψ w) * rsum ψ χ (4 * m) := by
+  have h2 : (2 : F) ≠ 0 := Ring.two_ne_zero hF
+  have h4 : (4 : F) ≠ 0 := by
+    rw [show (4 : F) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
+  set τ := ∑ w, ηc w * ψ w with hτ
+  by_cases hm0 : m = 0
+  · subst hm0
+    have hj : jsum ψ κ (0 : F) = 0 := by
+      rw [jsum]
+      have : ({x : QA d | nm d x = 0} : Finset (QA d)) = {0} := by
+        ext x; simp [nm_eq_zero_iff]
+      rw [this, Finset.sum_singleton, MulChar.map_zero, zero_mul]
+    have hr : rsum ψ χ (4 * 0 : F) = 0 := by
+      rw [rsum, mul_zero]
+      have : ({y : F | y ^ 2 = 0} : Finset F) = {0} := by
+        ext y; simp
+      rw [this, Finset.sum_singleton, MulChar.map_zero, zero_mul]
+    rw [hj, hr, mul_zero]
+  by_cases hsq : IsSquare m
+  · obtain ⟨c, hc⟩ := hsq
+    have hc0 : c ≠ 0 := by rintro rfl; exact hm0 (by rw [hc]; ring)
+    -- the fibre over c² is c times the torus
+    have hj : jsum ψ κ m = χ⁻¹ c * ∑ u ∈ {u : QA d | nm d u = 1}, κ u * ψ (c * tr d u) := by
+      rw [jsum, Finset.mul_sum]
+      refine (Finset.sum_nbij' (fun u => algebraMap F (QA d) c * u)
+        (fun x => algebraMap F (QA d) c⁻¹ * x) ?_ ?_ ?_ ?_ ?_).symm
+      · intro u hu
+        rw [Finset.mem_filter] at hu ⊢
+        refine ⟨Finset.mem_univ _, ?_⟩
+        rw [nm_mul, hu.2, hc]; simp [nm]
+      · intro x hx
+        rw [Finset.mem_filter] at hx ⊢
+        refine ⟨Finset.mem_univ _, ?_⟩
+        rw [nm_mul, hx.2, hc]; simp [nm]; field_simp
+      · intro u _
+        rw [← mul_assoc, ← map_mul, inv_mul_cancel₀ hc0, map_one, one_mul]
+      · intro x _
+        rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
+      · intro u _
+        rw [map_mul κ, hκ1]
+        simp only [tr, re_mul, algebraMap_re, algebraMap_im, mul_zero, zero_mul, add_zero]
+        rw [show 2 * (c * u.re) = c * (2 * u.re) by ring]; ring
+    rw [hj, torus_sum hF ψ χ κ hχ hχm hκ1 hκ2 hc0]
+    -- the root side
+    have hne : (2 * c) ≠ -(2 * c) := by
+      intro h
+      have : (2 : F) * (2 * c) = 0 := by linear_combination h
+      exact mul_ne_zero h2 (mul_ne_zero h2 hc0) this
+    have hroots : ({y : F | y ^ 2 = 4 * m} : Finset F) = {2 * c, -(2 * c)} := by
+      ext y
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+        Finset.mem_singleton]
+      rw [hc, show 4 * (c * c) = (2 * c) ^ 2 by ring, sq_eq_sq_iff_eq_or_eq_neg]
+    rw [rsum, hroots, Finset.sum_pair hne]
+    have hinv : χ⁻¹ c * χ c = 1 := by
+      rw [MulChar.inv_apply', ← map_mul, inv_mul_cancel₀ hc0, map_one]
+    have hneg : χ (-(2 * c)) = -χ (2 * c) := by
+      rw [show -(2 * c) = -1 * (2 * c) by ring, map_mul, hχm]; ring
+    have hψ : ψ (-(2 * c)) = ψ (-2 * c) := by ring_nf
+    rw [hneg, hψ, map_mul χ 2 c, ← hχ c]
+    linear_combination (χ c * τ * (ψ (-2 * c) - ψ (2 * c))) * hinv +
+      (χ c * τ * (ψ (-2 * c) - ψ (2 * c))) * hχ2
+  · -- nonsquare: conjugation is a sign-reversing involution of the fibre
+    have hηm : ηc m = -1 := by
+      simp [ηc, quadraticChar_neg_one_iff_not_isSquare.mpr hsq]
+    have hj : jsum ψ κ m = 0 := by
+      rw [jsum]
+      refine Finset.sum_involution (fun x _ => star x) ?_ ?_ ?_ ?_
+      · intro x hx
+        rw [Finset.mem_filter] at hx
+        have hx0 : x ≠ 0 := by rintro rfl; apply hm0; rw [← hx.2]; simp [nm]
+        rw [κ_star χ κ hχ hκ1 hκ2 hx0, hx.2, hηm, tr_star]; ring
+      · intro x hx _ h
+        rw [Finset.mem_filter] at hx
+        apply hsq
+        refine ⟨x.re, ?_⟩
+        have him : x.im = 0 := by
+          have := congrArg QuadraticAlgebra.im h
+          simp only [im_star] at this
+          have h2x : (2 : F) * x.im = 0 := by linear_combination -this
+          exact (mul_eq_zero.mp h2x).resolve_left h2
+        rw [← hx.2]; simp [nm, him]
+      · intro x hx
+        rw [Finset.mem_filter] at hx ⊢
+        exact ⟨Finset.mem_univ _, by rw [nm_star]; exact hx.2⟩
+      · intro x _; exact star_star x
+    have hr : rsum ψ χ (4 * m) = 0 := by
+      rw [rsum]
+      have : ({y : F | y ^ 2 = 4 * m} : Finset F) = ∅ := by
+        ext y
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+        intro hy; apply hsq
+        refine ⟨y / 2, ?_⟩
+        field_simp; linear_combination -hy
+      rw [this, Finset.sum_empty]
+    rw [hj, hr, mul_zero]
+
+include hF hχ hχm hχ2 hκ1 hκ2 in
+/-- **The inert case of the uniform octic identity.** For every `b ∈ F`,
+`∑_{x ∈ A} κ(x) ψ(Tr x + 4 b N x) = χ(2) τ(η) ∑_{y ∈ F} χ(y) ψ(b y² + y)`. -/
+theorem inert_identity (b : F) :
+    ∑ x : QA d, κ x * ψ (tr d x + 4 * b * nm d x) =
+      χ 2 * (∑ w, ηc w * ψ w) * ∑ y, χ y * ψ (b * y ^ 2 + y) := by
+  have h2 : (2 : F) ≠ 0 := Ring.two_ne_zero hF
+  have h4 : (4 : F) ≠ 0 := by
+    rw [show (4 : F) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
+  -- group the left side by the norm
+  have L : ∑ x : QA d, κ x * ψ (tr d x + 4 * b * nm d x) =
+      ∑ m, ψ (4 * b * m) * jsum ψ κ m := by
+    rw [← Finset.sum_fiberwise Finset.univ (nm d)]
+    refine Fintype.sum_congr _ _ (fun m => ?_)
+    rw [jsum, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun x hx => ?_)
+    rw [Finset.mem_filter] at hx
+    rw [hx.2, AddChar.map_add_eq_mul]; ring
+  -- group the right side by y²
+  have R : ∑ y, χ y * ψ (b * y ^ 2 + y) = ∑ n, ψ (b * n) * rsum ψ χ n := by
+    rw [← Finset.sum_fiberwise Finset.univ (fun y : F => y ^ 2)]
+    refine Fintype.sum_congr _ _ (fun n => ?_)
+    rw [rsum, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun y hy => ?_)
+    rw [Finset.mem_filter] at hy
+    rw [← hy.2, AddChar.map_add_eq_mul]; ring
+  rw [L, R]
+  simp_rw [jsum_eq hF ψ χ κ hχ hχm hχ2 hκ1 hκ2]
+  rw [Finset.mul_sum _ (fun n => ψ (b * n) * rsum ψ χ n)]
+  refine Fintype.sum_equiv (Equiv.mulLeft₀ (4 : F) h4)
+    (fun m => ψ (4 * b * m) * (χ 2 * (∑ w, ηc w * ψ w) * rsum ψ χ (4 * m)))
+    (fun n => χ 2 * (∑ w, ηc w * ψ w) * (ψ (b * n) * rsum ψ χ n)) (fun m => ?_)
+  show _ = _ * (ψ (b * (4 * m)) * rsum ψ χ (4 * m))
+  rw [show b * (4 * m) = 4 * b * m by ring]; ring
+
+end identity
+
 end WeilSums
